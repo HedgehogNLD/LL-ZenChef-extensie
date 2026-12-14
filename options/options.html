@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Loonsche Land – ZenChef hulp: instellingen</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; max-width: 720px; margin: 30px auto; padding: 0 20px; color: #222; }
+  h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 28px; }
+  .row { margin: 10px 0; }
+  textarea { width: 100%; height: 160px; font: 12px monospace; }
+  button { padding: 7px 14px; border-radius: 6px; border: 1px solid #1f4d3a; background: #1f4d3a; color: #fff; cursor: pointer; }
+  button.sec { background: #fff; color: #1f4d3a; }
+  .hint { color: #666; font-size: 12px; }
+  #status { color: #1f4d3a; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Loonsche Land – ZenChef hulp</h1>
+
+<h2>Weergave</h2>
+<div class="row"><label><input type="checkbox" id="onePage"> Alle reserveringen op één pagina laden</label>
+  <div class="hint">Geldt voor de lijstweergave (normaal 12 reserveringen per pagina).</div></div>
+<div class="row"><label><input type="checkbox" id="tags"> Allergenen uit interne notities als tag tonen</label></div>
+
+<h2>Daglijst-sjabloon</h2>
+<div class="row">Huidig sjabloon: <b id="tplName">standaard (17-10)</b></div>
+<div class="row">
+  <input type="file" id="tplFile" accept=".xlsx">
+  <button class="sec" id="tplReset">Standaard terugzetten</button>
+  <div class="hint">Wil je de vaste gegevens (personeel, park open tot, vis van het seizoen…) aanpassen? Open de daglijst in Excel,
+  pas aan, kies <i>Opslaan als → Excel-werkmap (.xlsx)</i> en kies dat bestand hier. De indeling van het tabblad
+  "Daglijst" moet hetzelfde blijven.</div>
+</div>
+
+<h2>Extra zoekwoorden voor allergenen</h2>
+<div class="row hint">Per regel: <code>Label: woord1, woord2*</code> (een * betekent "en alles wat erachter komt").
+  Bijvoorbeeld <code>Koriander: koriander*</code></div>
+<textarea id="custom"></textarea>
+
+<p><button id="save">Opslaan</button> <span id="status"></span></p>
+<script src="options.js"></script>
+</body>
+</html>

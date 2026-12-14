@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Mock ZenChef</title>
+<link rel="stylesheet" href="../content/style.css">
+<script>
+window.chrome = { storage: { sync: { get: (d, cb) => cb(d) }, onChanged: { addListener() {} }, local: { get: async () => ({}) } },
+  runtime: { getURL: (p) => '/' + p } };
+</script>
+<script src="../inject/hook.js"></script>
+<script src="../lib/zip.js"></script><script src="../lib/xlsx-fill.js"></script><script src="../lib/allergens.js"></script>
+<script src="../content/adapter.js"></script><script src="../content/main.js"></script>
+</head><body style="font-family:sans-serif">
+<h3>Reserveringen 19-12-2026</h3><table id="list" border="1" cellpadding="6"></table><div id="pager"></div>
+<script>
+fetch('/test/api/bookings.json?per_page=20&page=1').then(r => r.json()).then(j => {
+  document.getElementById('pager').textContent = 'requested: ' + __llzDump().join(', ');
+  for (const b of j.data) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${b.time}</td><td>${b.customer.firstname} ${b.customer.lastname}</td><td>${b.nb_guests}p</td><td>${b.status}</td>
+      <td><div class="booking-private-note">${b.private_comment || ''}</div></td>`;
+    document.getElementById('list').appendChild(tr);
+  }
+});
+</script></body></html>

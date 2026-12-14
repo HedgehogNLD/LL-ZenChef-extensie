@@ -1,0 +1,8 @@
+{"data":[
+ {"id":1,"day":"2026-12-19","time":"17:00","nb_guests":4,"status":"confirmed","customer":{"firstname":"Anna","lastname":"Jansen","allergies":[]},"private_comment":"Verjaardag, taart bij dessert"},
+ {"id":2,"day":"2026-12-19","time":"17:00","nb_guests":2,"status":"confirmed","customer":{"firstname":"Piet","lastname":"Bakker","allergies":[{"label":"Lactose"}]},"private_comment":""},
+ {"id":3,"day":"2026-12-19","time":"17:30","nb_guests":6,"status":"confirmed","customer":{"firstname":"Sanne","lastname":"de Vries"},"private_comment":"1x glutenintolerant, 1x notenallergie"},
+ {"id":4,"day":"2026-12-19","time":"19:00","nb_guests":3,"status":"canceled","customer":{"firstname":"Kees","lastname":"Smit"},"private_comment":"geen vis"},
+ {"id":5,"day":"2026-12-19","time":"19:30","nb_guests":2,"status":"confirmed","customer":{"firstname":"Lot","lastname":"Peters"},"private_comment":"Gast is zwanger en eet geen rauwe vis"},
+ {"id":6,"day":"2026-12-19","time":"21:00","nb_guests":5,"status":"seated","customer":{"firstname":"Ali","lastname":"Yilmaz"},"comment":"Halal graag"}
+],"meta":{"per_page":20,"page":1,"total":6}}

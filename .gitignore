@@ -1,0 +1,4 @@
+# Ondertekeningssleutel en bouwbestanden nooit uploaden
+*.pem
+*.crx
+*.zip

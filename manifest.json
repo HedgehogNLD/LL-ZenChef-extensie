@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Loonsche Land – ZenChef hulp",
+  "version": "1.1.0",
+  "description": "Alle reserveringen op één pagina, allergenen uit interne notities als tag, en export naar de daglijst.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://app.zenchef.com/*",
+    "https://www.efteling.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.zenchef.com/*"
+      ],
+      "js": [
+        "inject/hook.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://app.zenchef.com/*"
+      ],
+      "js": [
+        "lib/zip.js",
+        "lib/xlsx-fill.js",
+        "lib/allergens.js",
+        "content/adapter.js",
+        "content/main.js"
+      ],
+      "css": [
+        "content/style.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "template/daglijst.xlsx"
+      ],
+      "matches": [
+        "https://app.zenchef.com/*"
+      ]
+    }
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
