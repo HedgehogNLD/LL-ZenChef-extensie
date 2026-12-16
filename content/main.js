@@ -213,10 +213,14 @@
     return best ? best[0] : isoDay(new Date());
   }
 
-  // Alleen de dienst die op de daglijst hoort (standaard "Diner"). Onbekende dienst: alles vanaf 16:00.
+  // Alleen de dienst die op de daglijst hoort (standaard "Diner"), inclusief varianten die met
+  // dezelfde naam beginnen, zoals "Diner kerst". Onbekende dienst: alles vanaf 16:00.
   function inExportShift(b) {
     const want = norm(settings.exportShift || 'Diner');
-    if (b.shift) return norm(b.shift) === want;
+    if (b.shift) {
+      const s = norm(b.shift);
+      return s === want || s.startsWith(want + ' ');
+    }
     return b.time >= '16:00';
   }
 
