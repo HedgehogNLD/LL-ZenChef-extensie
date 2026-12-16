@@ -10,7 +10,7 @@ Export naar de daglijst. Met de knop Daglijst rechtsonder kies je een datum en d
 de datum (A1) en het tijdstip van de export (K28)
 Gasten ontbijt (G1): het aantal ontbijtgasten van de volgende ochtend (lijst van zondag 13-12 → ontbijt maandag 14-12). De extensie haalt dat dagoverzicht zelf op; geannuleerd en no-show tellen niet mee.
 Park open tot (B25): de sluitingstijd van de Efteling die dag, van de openingstijdenkalender op efteling.com. Voor dagen in het verleden geeft de Efteling geen tijden meer; dan blijft het veld leeg.
-couverts en tafels per kwartier (17.00 – 21.00), alleen uit de dienst Diner; de totalen worden door de formules in het bestand berekend. "Tafels" is het aantal reserveringen (een groep aan 2 tafels telt als 1).
+couverts en tafels per kwartier (17.00 – 21.00), alleen uit de dienst Diner (en elke dienst waarin "diner" voorkomt, zoals "Diner kerst" of "Diner Oud & Nieuw"); de totalen worden door de formules in het bestand berekend. "Tafels" is het aantal reserveringen (een groep aan 2 tafels telt als 1).
 één regel per reservering met allergie of dieetwens (B18 – B23), bijvoorbeeld 19:00 1x gluten en lactose allergie. De extensie gebruikt daarvoor de allergieën die de gast zelf opgaf, de regel "Allergie/dieetwensen:" uit de interne notitie, vrije tekst van het personeel waarin een allergie staat, en de opmerking van de gast. Komen er meer dan 6, dan gaat de rest in het notitievak rechts (I17).
 Geannuleerde reserveringen, no-shows en de wachtlijst tellen niet mee.
 
